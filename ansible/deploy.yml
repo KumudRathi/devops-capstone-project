@@ -1,0 +1,39 @@
+
+---
+- name: Deploy TaskFlow using Ansible
+  hosts: local
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Check Kubernetes cluster
+      command: kubectl get nodes
+      register: cluster_status
+      changed_when: false
+
+    - name: Display Kubernetes cluster status
+      debug:
+        var: cluster_status.stdout_lines
+
+    - name: Apply TaskFlow deployment
+      command: kubectl apply -f ../k8s/deployment.yaml
+      args:
+        chdir: "{{ playbook_dir }}"
+
+    - name: Apply TaskFlow service
+      command: kubectl apply -f ../k8s/service.yaml
+      args:
+        chdir: "{{ playbook_dir }}"
+
+    - name: Wait for TaskFlow deployment
+      command: kubectl rollout status deployment/taskflow-deployment --timeout=120s
+      changed_when: false
+
+    - name: Display deployment status
+      command: kubectl get pods
+      register: pod_status
+      changed_when: false
+
+    - name: Show running pods
+      debug:
+        var: pod_status.stdout_lines
