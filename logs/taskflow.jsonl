@@ -1,0 +1,6 @@
+{"app":"TaskFlow","level":"INFO","message":"TaskFlow application started"}
+{"app":"TaskFlow","level":"INFO","message":"User opened the home page"}
+{"app":"TaskFlow","level":"INFO","message":"New task added successfully"}
+{"app":"TaskFlow","level":"WARNING","message":"Task title is missing"}
+{"app":"TaskFlow","level":"INFO","message":"Task completed successfully"}
+{"app":"TaskFlow","level":"ERROR","message":"Database connection failed"}
