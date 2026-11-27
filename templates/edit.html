@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task | TaskFlow</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<main class="main" style="margin-left: 0; max-width: 700px; margin: auto;">
+    <section class="task-section">
+        <h2>Edit Your Task</h2>
+        <p>Update your task details below.</p>
+
+        <form action="/edit/{{ task.id }}" method="POST" class="add-form"
+              style="margin-top: 25px; flex-direction: column;">
+
+            <input type="text" name="title"
+                   value="{{ task.title }}" required>
+
+            <select name="priority">
+                <option value="Low" {% if task.priority == 'Low' %}selected{% endif %}>Low Priority</option>
+                <option value="Medium" {% if task.priority == 'Medium' %}selected{% endif %}>Medium Priority</option>
+                <option value="High" {% if task.priority == 'High' %}selected{% endif %}>High Priority</option>
+            </select>
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <a href="/" style="color: #6861e8;">← Back to Dashboard</a>
+    </section>
+</main>
+
+</body>
+</html>

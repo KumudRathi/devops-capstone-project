@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Smart Task Manager</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>✦ TaskFlow</h2>
+    <p class="menu-label">MENU</p>
+    <a class="active" href="/">▦ Dashboard</a>
+    <a href="/">✓ My Tasks</a>
+    <div class="sidebar-bottom">Stay productive ✨</div>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <p class="greeting">YOUR PRODUCTIVITY SPACE</p>
+            <h1>My Dashboard</h1>
+            <p class="subtitle">Organize your day, achieve your goals.</p>
+        </div>
+        <div class="profile">K</div>
+    </header>
+
+    <!-- Dashboard Statistics -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <span>Total Tasks</span>
+            <h2>{{ total }}</h2>
+            <small>All your tasks</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Completed</span>
+            <h2>{{ completed }}</h2>
+            <small>Great progress!</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Pending</span>
+            <h2>{{ pending }}</h2>
+            <small>Keep going</small>
+        </div>
+
+    </section>
+
+    <!-- Task Section -->
+    <section class="task-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>My Tasks</h2>
+                <p>Manage your daily activities</p>
+            </div>
+        </div>
+
+        <!-- Search Task -->
+        <input
+            type="text"
+            id="taskSearch"
+            placeholder="🔍 Search your tasks..."
+            style="width:100%; padding:14px; margin-bottom:15px;
+            border:1px solid #e5e6ee; border-radius:9px;"
+        >
+
+        <!-- Add Task Form -->
+        <form action="/add" method="POST" class="add-form">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="What needs to be done?"
+                required
+            >
+
+            <select name="priority">
+                <option value="Low">Low Priority</option>
+                <option value="Medium" selected>Medium Priority</option>
+                <option value="High">High Priority</option>
+            </select>
+
+            <button type="submit">+ Add Task</button>
+
+        </form>
+
+        <!-- Task List -->
+        <div class="task-list">
+
+            {% for task in tasks %}
+
+            <div class="task">
+
+                <div class="task-info">
+
+                    <a class="check" href="/complete/{{ task.id }}">
+                        {{ '✓' if task.status == 'Completed' else '○' }}
+                    </a>
+
+                    <div>
+                        <h3 class="{{ 'done' if task.status == 'Completed' else '' }}">
+                            {{ task.title }}
+                        </h3>
+
+                        <span class="priority {{ task.priority|lower }}">
+                            {{ task.priority }} Priority
+                        </span>
+                    </div>
+
+                </div>
+
+                <!-- Edit and Delete -->
+                <div style="display:flex; gap:15px;">
+
+                    <a class="edit" href="/edit/{{ task.id }}">Edit</a>
+
+                    <a class="delete" href="/delete/{{ task.id }}">Delete</a>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="empty">
+                <h2>✦</h2>
+                <h3>No tasks yet!</h3>
+                <p>Add your first task and start being productive.</p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Connect JavaScript -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
